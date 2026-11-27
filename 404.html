@@ -1,6 +1,21 @@
 <!doctype html>
 <html lang="pl">
   <head>
+<script>
+(function () {
+  var subApps = ["demo"];
+  var path = window.location.pathname;
+  for (var i = 0; i < subApps.length; i++) {
+    var prefix = '/' + subApps[i] + '/';
+    if (path.indexOf(prefix) === 0 && path.length > prefix.length) {
+      var rest = path.slice(prefix.length);
+      var query = window.location.search ? '&' + window.location.search.slice(1) : '';
+      window.location.replace(prefix + '?p=' + encodeURIComponent(rest) + query + window.location.hash);
+      return;
+    }
+  }
+})();
+</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#2f6b3a" />
@@ -10,7 +25,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Rezerwacje" />
     <title>Rezerwacje</title>
-    <script type="module" crossorigin src="/assets/index-GWZfuX1R.js"></script>
+    <script type="module" crossorigin src="/assets/index-ClnaBWx8.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CrMkkMtF.css">
   </head>
   <body>
