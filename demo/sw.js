@@ -1,6 +1,6 @@
 // Service worker of Rezerwacje SSK. Built into sw.js with a new BUILD id on every build,
 // so the browser notices a new version. Only the app's own files are kept; data stays in the app.
-const BUILD = '20261208222057';
+const BUILD = '20261208222830';
 const SHELL = `ssk-shell-${BUILD}`;
 const ASSETS = `ssk-assets-${BUILD}`;
 const BASE = new URL(self.registration.scope).pathname; // '/' or '/demo/'
